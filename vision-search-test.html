@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="referrer" content="no-referrer">
+
+<title>Vision Search — Beta 0.8</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  background:#0c141c;
+
+  color:#edf5ff;
+
+  font-family:Arial,sans-serif;
+
+}
+
+main{
+
+  max-width:760px;
+
+  margin:auto;
+
+  padding:24px;
+
+}
+
+.logo{
+
+  font-size:30px;
+
+  font-weight:bold;
+
+  letter-spacing:6px;
+
+  color:#a9f0d1;
+
+}
+
+.version{
+
+  font-size:12px;
+
+  letter-spacing:2px;
+
+  color:#a9f0d1;
+
+  margin-top:24px;
+
+}
+
+h1{font-size:30px}
+
+p{
+
+  color:#aab9c8;
+
+  line-height:1.6;
+
+}
+
+.panel{
+
+  background:#16222e;
+
+  border:1px solid #304152;
+
+  padding:18px;
+
+  border-radius:16px;
+
+  margin:18px 0;
+
+}
+
+input,textarea{
+
+  width:100%;
+
+  background:#101923;
+
+  color:white;
+
+  border:1px solid #344757;
+
+  padding:14px;
+
+  border-radius:10px;
+
+  margin:8px 0;
+
+  font-size:16px;
+
+}
+
+textarea{
+
+  min-height:130px;
+
+  resize:vertical;
+
+}
+
+button{
+
+  width:100%;
+
+  padding:14px;
+
+  background:#a9f0d1;
+
+  color:#10241d;
+
+  border:none;
+
+  border-radius:10px;
+
+  font-size:15px;
+
+  font-weight:bold;
+
+  margin-top:10px;
+
+  cursor:pointer;
+
+}
+
+button:disabled{opacity:.45;cursor:default}
+
+.secondary{
+
+  background:#263747;
+
+  color:white;
+
+}
+
+.example{
+
+  background:#202f3d;
+
+  color:#edf5ff;
+
+  text-align:left;
+
+}
+
+.status{
+
+  white-space:pre-wrap;
+
+  color:#a9f0d1;
+
+  font-size:14px;
+
+  line-height:1.5;
+
+}
+
+.result{
+
+  white-space:pre-wrap;
+
+  overflow-wrap:anywhere;
+
+  line-height:1.7;
+
+}
+
+a{
+
+  color:#a9f0d1;
+
+  overflow-wrap:anywhere;
+
+}
+
+small{
+
+  color:#9aaebf;
+
+  line-height:1.5;
+
+}
+
+[hidden]{display:none!important}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<div class="logo">◢ VISION</div>
+
+<div class="version">VISION SEARCH · BÊTA 0.8</div>
+
+<h1>Que recherchez-vous ?</h1>
+
+<p>
+
+Vision recherche des produits, des services
+
+et des solutions commerciales sur Internet.
+
+</p>
+
+<div class="panel">
+
+<small>
+
+Test réservé au compte autorisé.
+
+Utilisez uniquement des besoins fictifs,
+
+sans données personnelles ou sensibles.
+
+Les prix et disponibilités peuvent changer.
+
+Aucun achat ni réservation automatique.
+
+</small>
+
+</div>
+
+<section class="panel" id="loginPanel">
+
+<h2>Connexion</h2>
+
+<form id="loginForm">
+
+<input id="email"
+
+type="email"
+
+placeholder="Adresse courriel"
+
+autocomplete="username"
+
+required>
+
+<input id="password"
+
+type="password"
+
+placeholder="Mot de passe"
+
+autocomplete="current-password"
+
+required>
+
+<button id="loginButton" type="submit">
+
+Se connecter
+
+</button>
+
+</form>
+
+<p class="status" id="loginStatus"
+
+aria-live="polite"></p>
+
+</section>
+
+<section id="searchPanel" hidden>
+
+<button id="logoutButton" class="secondary">
+
+Déconnexion
+
+</button>
+
+<div class="panel">
+
+<h2>Recherche universelle</h2>
+
+<button class="example" id="example1">
+
+Trouve un MacBook Air neuf au Canada
+
+à moins de 1 500 $ CAD.
+
+</button>
+
+<button class="example" id="example2">
+
+Compare des options de voyage à Bali
+
+pour 14 jours depuis Montréal.
+
+</button>
+
+<button class="example" id="example3">
+
+Trouve des déménageurs à Montréal.
+
+</button>
+
+<textarea id="query"
+
+maxlength="1500"
+
+placeholder="Décrivez votre besoin..."></textarea>
+
+<small>
+
+Chaque recherche réelle peut consommer
+
+des crédits OpenAI.
+
+</small>
+
+<button id="checkButton" class="secondary">
+
+Vérifier mon accès — gratuit
+
+</button>
+
+<button id="searchButton">
+
+Rechercher sur Internet ↗
+
+</button>
+
+<p id="searchStatus" class="status"
+
+aria-live="polite"></p>
+
+</div>
+
+<div class="panel" id="resultPanel" hidden>
+
+<h2>Résultats de Vision IA</h2>
+
+<div class="result" id="result"></div>
+
+<h3>Sources Internet</h3>
+
+<div id="sources"></div>
+
+<p><small id="searchDate"></small></p>
+
+<small>
+
+Vérifiez les tarifs et les disponibilités
+
+directement auprès des fournisseurs.
+
+</small>
+
+</div>
+
+</section>
+
+<p>
+
+<a href="./index.html">
+
+Retour à la marketplace
+
+</a>
+
+</p>
+
+</main>
+
+<script>
+
+"use strict";
+
+const BASE =
+
+"https://mzxcerxodbkycdctakvy.supabase.co";
+
+const PUBLIC_KEY =
+
+"sb_publishable_GazcySUpNPkfE8Gv7Nre0w_QR8jz348";
+
+let token = "";
+
+let busy = false;
+
+const $ = id => document.getElementById(id);
+
+function safeUrl(value){
+
+  try{
+
+    const url = new URL(value);
+
+    if(url.protocol !== "https:") return null;
+
+    if(url.username || url.password) return null;
+
+    return url.href;
+
+  }catch{
+
+    return null;
+
+  }
+
+}
+
+function makeLink(url,title){
+
+  const a = document.createElement("a");
+
+  a.href = url;
+
+  a.textContent = title;
+
+  a.target = "_blank";
+
+  a.rel = "noopener noreferrer";
+
+  return a;
+
+}
+
+function setBusy(value){
+
+  busy = value;
+
+  $("searchButton").disabled = value;
+
+  $("checkButton").disabled = value;
+
+  $("logoutButton").disabled = value;
+
+}
+
+$("loginForm").addEventListener("submit",
+
+async event => {
+
+  event.preventDefault();
+
+  $("loginButton").disabled = true;
+
+  $("loginStatus").textContent = "Connexion...";
+
+  try{
+
+    const response = await fetch(
+
+      BASE + "/auth/v1/token?grant_type=password",
+
+      {
+
+        method:"POST",
+
+        headers:{
+
+          "apikey":PUBLIC_KEY,
+
+          "Content-Type":"application/json"
+
+        },
+
+        body:JSON.stringify({
+
+          email:$("email").value.trim(),
+
+          password:$("password").value
+
+        }),
+
+        cache:"no-store",
+
+        signal:AbortSignal.timeout(20000)
+
+      }
+
+    );
+
+    const data = await response.json();
+
+    if(!response.ok || !data.access_token){
+
+      throw new Error("Connexion refusée.");
+
+    }
+
+    token = data.access_token;
+
+    $("password").value = "";
+
+    $("loginPanel").hidden = true;
+
+    $("searchPanel").hidden = false;
+
+    $("loginStatus").textContent = "";
+
+  }catch{
+
+    $("loginStatus").textContent =
+
+    "Connexion impossible. Vérifiez vos identifiants.";
+
+  }finally{
+
+    $("password").value = "";
+
+    $("loginButton").disabled = false;
+
+  }
+
+});
+
+$("logoutButton").onclick = () => {
+
+  if(busy) return;
+
+  token = "";
+
+  $("searchPanel").hidden = true;
+
+  $("loginPanel").hidden = false;
+
+  $("resultPanel").hidden = true;
+
+  $("query").value = "";
+
+  $("result").textContent = "";
+
+  $("sources").replaceChildren();
+
+  $("searchStatus").textContent = "";
+
+  $("email").value = "";
+
+};
+
+$("example1").onclick = () => {
+
+  $("query").value =
+
+  "Trouve un MacBook Air neuf au Canada à moins de 1 500 $ CAD. Compare les vendeurs, les prix et les liens.";
+
+};
+
+$("example2").onclick = () => {
+
+  $("query").value =
+
+  "Compare des options de voyage à Bali pour 14 jours depuis Montréal, avec vols et hôtel, pour un budget indicatif de 3 000 $ CAD.";
+
+};
+
+$("example3").onclick = () => {
+
+  $("query").value =
+
+  "Trouve trois entreprises de déménagement à Montréal et compare les informations disponibles.";
+
+};
+
+async function callSearch(query){
+
+  const response = await fetch(
+
+    BASE + "/functions/v1/vision-search",
+
+    {
+
+      method:"POST",
+
+      headers:{
+
+        "apikey":PUBLIC_KEY,
+
+        "Authorization":"Bearer " + token,
+
+        "Content-Type":"application/json"
+
+      },
+
+      body:JSON.stringify({query}),
+
+      cache:"no-store",
+
+      signal:AbortSignal.timeout(110000)
+
+    }
+
+  );
+
+  let data;
+
+  try{
+
+    data = await response.json();
+
+  }catch{
+
+    data = {};
+
+  }
+
+  return {response,data};
+
+}
+
+$("checkButton").onclick = async () => {
+
+  if(!token || busy) return;
+
+  setBusy(true);
+
+  $("searchStatus").textContent =
+
+  "Vérification de l'accès...";
+
+  try{
+
+    const {response,data} =
+
+    await callSearch("x");
+
+    if(
+
+      response.status === 400 &&
+
+      data.error === "Invalid query length"
+
+    ){
+
+      $("searchStatus").textContent =
+
+      "Accès au compte de test confirmé. Aucun appel OpenAI nécessaire.";
+
+    }else{
+
+      $("searchStatus").textContent =
+
+      "HTTP " + response.status +
+
+      " — " + (data.error || "Résultat inattendu");
+
+    }
+
+  }catch{
+
+    $("searchStatus").textContent =
+
+    "Vérification indisponible.";
+
+  }finally{
+
+    setBusy(false);
+
+  }
+
+};
+
+function displayResults(data){
+
+  $("result").replaceChildren();
+
+  $("sources").replaceChildren();
+
+  const seen = new Set();
+
+  const blocks = Array.isArray(data.results)
+
+    ? data.results : [];
+
+  for(const block of blocks){
+
+    const text = String(block.text || "");
+
+    const citations = Array.isArray(block.citations)
+
+      ? block.citations : [];
+
+    const paragraph = document.createElement("div");
+
+    paragraph.textContent = text;
+
+    for(const citation of citations){
+
+      const url = safeUrl(citation.url);
+
+      if(!url) continue;
+
+      paragraph.appendChild(
+
+        document.createTextNode(" ")
+
+      );
+
+      paragraph.appendChild(
+
+        makeLink(url,"[Source]")
+
+      );
+
+      if(seen.has(url)) continue;
+
+      seen.add(url);
+
+      const line = document.createElement("p");
+
+      line.appendChild(
+
+        makeLink(
+
+          url,
+
+          String(citation.title || url)
+
+        )
+
+      );
+
+      $("sources").appendChild(line);
+
+    }
+
+    $("result").appendChild(paragraph);
+
+    $("result").appendChild(
+
+      document.createTextNode("\n\n")
+
+    );
+
+  }
+
+  if(blocks.length === 0){
+
+    $("result").textContent =
+
+    String(data.reply || "");
+
+  }
+
+  $("searchDate").textContent =
+
+  "Recherche effectuée : " +
+
+  String(data.searched_at || "");
+
+  $("resultPanel").hidden = false;
+
+}
+
+$("searchButton").onclick = async () => {
+
+  if(!token || busy) return;
+
+  const query = $("query").value.trim();
+
+  if(query.length < 10 || query.length > 1500){
+
+    $("searchStatus").textContent =
+
+    "Écrivez une demande de 10 à 1 500 caractères.";
+
+    return;
+
+  }
+
+  if(!confirm(
+
+    "Lancer une recherche Internet pouvant consommer des crédits OpenAI ?"
+
+  )) return;
+
+  setBusy(true);
+
+  $("resultPanel").hidden = true;
+
+  $("searchStatus").textContent =
+
+  "Vision recherche sur Internet...";
+
+  try{
+
+    const {response,data} =
+
+    await callSearch(query);
+
+    if(!response.ok){
+
+      $("searchStatus").textContent =
+
+      "HTTP " + response.status +
+
+      " — " + (data.error || "Erreur") +
+
+      (data.upstream_status
+
+        ? " — OpenAI HTTP " + data.upstream_status
+
+        : "");
+
+      return;
+
+    }
+
+    if(data.success !== true){
+
+      $("searchStatus").textContent =
+
+      "Réponse inattendue du serveur.";
+
+      return;
+
+    }
+
+    displayResults(data);
+
+    $("searchStatus").textContent =
+
+    "Recherche terminée.";
+
+  }catch{
+
+    $("searchStatus").textContent =
+
+    "Recherche interrompue. Elle peut avoir été comptabilisée. Ne relancez pas immédiatement.";
+
+  }finally{
+
+    setBusy(false);
+
+  }
+
+};
+
+</script>
+
+</body>
+
+</html>
