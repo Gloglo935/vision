@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="referrer" content="no-referrer">
+
+<title>Vision Search — 0.8.1</title>
+
+<style>
+
+:root{
+
+  --bg:#0c141c;
+
+  --panel:#15222e;
+
+  --border:#304152;
+
+  --green:#a9f0d1;
+
+  --muted:#a4b6c6;
+
+  --text:#eef5ff;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  background:linear-gradient(150deg,#0c141c,#102823);
+
+  color:var(--text);
+
+  font-family:Arial,sans-serif;
+
+  min-height:100vh;
+
+}
+
+main{
+
+  max-width:1000px;
+
+  margin:auto;
+
+  padding:24px 18px;
+
+}
+
+.logo{
+
+  font-size:30px;
+
+  font-weight:800;
+
+  letter-spacing:6px;
+
+  color:var(--green);
+
+}
+
+.version{
+
+  font-size:11px;
+
+  letter-spacing:2px;
+
+  color:var(--green);
+
+  margin-top:22px;
+
+}
+
+h1{
+
+  font-size:32px;
+
+  line-height:1.15;
+
+}
+
+h2{font-size:23px}
+
+h3{font-size:19px}
+
+p{line-height:1.6}
+
+.muted,small{
+
+  color:var(--muted);
+
+  line-height:1.6;
+
+}
+
+.panel{
+
+  background:var(--panel);
+
+  border:1px solid var(--border);
+
+  border-radius:18px;
+
+  padding:18px;
+
+  margin:18px 0;
+
+}
+
+input,textarea,select{
+
+  width:100%;
+
+  padding:14px;
+
+  border:1px solid var(--border);
+
+  background:#101923;
+
+  color:var(--text);
+
+  border-radius:10px;
+
+  font-size:16px;
+
+  margin:7px 0;
+
+}
+
+textarea{
+
+  min-height:120px;
+
+  resize:vertical;
+
+}
+
+button,.offerLink{
+
+  display:block;
+
+  width:100%;
+
+  border:0;
+
+  border-radius:10px;
+
+  padding:14px;
+
+  margin-top:9px;
+
+  font-size:15px;
+
+  font-weight:700;
+
+  background:var(--green);
+
+  color:#10251e;
+
+  text-align:center;
+
+  text-decoration:none;
+
+  cursor:pointer;
+
+}
+
+button:disabled{
+
+  opacity:.45;
+
+  cursor:default;
+
+}
+
+.secondary{
+
+  background:#243747;
+
+  color:var(--text);
+
+}
+
+.examples{
+
+  display:grid;
+
+  gap:8px;
+
+}
+
+.example{
+
+  text-align:left;
+
+  background:#1e3040;
+
+  color:var(--text);
+
+}
+
+.status{
+
+  color:var(--green);
+
+  white-space:pre-wrap;
+
+  font-size:14px;
+
+  overflow-wrap:anywhere;
+
+}
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(
+
+    auto-fit,minmax(min(100%,280px),1fr)
+
+  );
+
+  gap:14px;
+
+}
+
+.offer{
+
+  background:#162531;
+
+  border:1px solid var(--border);
+
+  border-radius:16px;
+
+  padding:18px;
+
+  overflow-wrap:anywhere;
+
+}
+
+.offerIcon{
+
+  font-size:36px;
+
+  background:#203c3d;
+
+  padding:18px;
+
+  border-radius:12px;
+
+  margin-bottom:14px;
+
+  text-align:center;
+
+}
+
+.provider{
+
+  color:var(--green);
+
+  font-size:13px;
+
+  font-weight:700;
+
+  margin:8px 0;
+
+}
+
+.price{
+
+  font-size:29px;
+
+  font-weight:800;
+
+  color:var(--green);
+
+  margin-top:16px;
+
+}
+
+.tag{
+
+  display:inline-block;
+
+  background:#263c45;
+
+  color:#dbf7ed;
+
+  padding:6px 9px;
+
+  border-radius:6px;
+
+  font-size:12px;
+
+  margin:8px 0;
+
+}
+
+.row{
+
+  border-bottom:1px solid var(--border);
+
+  padding:10px 0;
+
+  line-height:1.5;
+
+  font-size:14px;
+
+}
+
+.checkRow{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-top:15px;
+
+  font-size:14px;
+
+}
+
+.checkRow input{
+
+  width:20px;
+
+  height:20px;
+
+  margin:0;
+
+}
+
+a{
+
+  color:var(--green);
+
+  overflow-wrap:anywhere;
+
+}
+
+.notice{
+
+  border-left:3px solid var(--green);
+
+  padding-left:12px;
+
+  font-size:13px;
+
+  color:var(--muted);
+
+  line-height:1.6;
+
+}
+
+.tableWrap{
+
+  overflow-x:auto;
+
+}
+
+table{
+
+  border-collapse:collapse;
+
+  width:100%;
+
+  min-width:500px;
+
+}
+
+th,td{
+
+  padding:12px;
+
+  text-align:left;
+
+  border-bottom:1px solid var(--border);
+
+  vertical-align:top;
+
+  font-size:14px;
+
+  overflow-wrap:anywhere;
+
+}
+
+th{color:var(--green)}
+
+[hidden]{display:none!important}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<div class="logo">◢ VISION</div>
+
+<div class="version">
+
+VISION SEARCH · BÊTA 0.8.1
+
+</div>
+
+<h1>Tout commence par un besoin.</h1>
+
+<p class="muted">
+
+Produits, services, voyages et projets.
+
+Vision recherche et organise les offres
+
+commerciales disponibles sur Internet.
+
+</p>
+
+<div class="notice">
+
+Bêta réservée au compte de test.
+
+Ne saisissez aucune donnée personnelle
+
+ou sensible dans vos recherches.
+
+Les offres et prix doivent être confirmés
+
+auprès des fournisseurs.
+
+</div>
+
+<section id="loginPanel" class="panel">
+
+<h2>Connexion à Vision</h2>
+
+<form id="loginForm">
+
+<input
+
+id="email"
+
+type="email"
+
+placeholder="Adresse courriel"
+
+autocomplete="username"
+
+aria-label="Adresse courriel"
+
+required>
+
+<input
+
+id="password"
+
+type="password"
+
+placeholder="Mot de passe"
+
+autocomplete="current-password"
+
+aria-label="Mot de passe"
+
+required>
+
+<button id="loginButton" type="submit">
+
+Se connecter
+
+</button>
+
+</form>
+
+<p id="loginStatus"
+
+class="status"
+
+aria-live="polite"></p>
+
+</section>
+
+<section id="app" hidden>
+
+<button id="logout" class="secondary">
+
+Déconnexion
+
+</button>
+
+<div class="panel">
+
+<h2>De quoi avez-vous besoin ?</h2>
+
+<div class="examples">
+
+<button class="example" id="example1">
+
+💻 Acheter un MacBook Air
+
+</button>
+
+<button class="example" id="example2">
+
+✈️ Organiser un voyage à Bali
+
+</button>
+
+<button class="example" id="example3">
+
+🚚 Trouver un déménageur
+
+</button>
+
+</div>
+
+<textarea
+
+id="query"
+
+maxlength="1500"
+
+aria-label="Votre besoin"
+
+placeholder="Décrivez précisément ce que vous recherchez...">
+
+</textarea>
+
+<small>
+
+Une recherche réelle peut consommer
+
+des crédits OpenAI.
+
+</small>
+
+<button id="check" class="secondary">
+
+Vérifier mon accès — gratuit
+
+</button>
+
+<button id="search">
+
+Rechercher avec Vision ↗
+
+</button>
+
+<p id="status"
+
+class="status"
+
+aria-live="polite"></p>
+
+</div>
+
+<section id="results" hidden>
+
+<div class="panel">
+
+<div class="version">RÉSULTATS VISION IA</div>
+
+<h2 id="resultTitle"></h2>
+
+<p id="summary"></p>
+
+<div id="budgetDisplay"
+
+class="provider"></div>
+
+<p id="offerCount"
+
+class="muted"></p>
+
+</div>
+
+<div class="panel">
+
+<h3>Filtrer les résultats</h3>
+
+<label for="priceFilter">
+
+Type de prix
+
+</label>
+
+<select id="priceFilter">
+
+<option value="all">Toutes les offres</option>
+
+<option value="advertised">
+
+Prix affichés par les fournisseurs
+
+</option>
+
+<option value="estimated">
+
+Prix estimés
+
+</option>
+
+<option value="quote_required">
+
+Sur soumission
+
+</option>
+
+<option value="unknown">
+
+Prix inconnu
+
+</option>
+
+</select>
+
+<label for="maxPrice">
+
+Budget maximum — prix total en CAD
+
+</label>
+
+<input
+
+id="maxPrice"
+
+type="number"
+
+min="0"
+
+step="0.01"
+
+placeholder="Ex. 1500">
+
+<small>
+
+Ce filtre exclut les prix mensuels,
+
+horaires, par personne, par nuit
+
+et les prix dont l'unité est inconnue.
+
+Il ne garantit pas le coût final.
+
+</small>
+
+<button id="resetFilter" class="secondary">
+
+Réinitialiser les filtres
+
+</button>
+
+</div>
+
+<div id="offers" class="grid"></div>
+
+<div class="panel">
+
+<h3>Comparer les offres</h3>
+
+<p id="selectionCount" class="muted">
+
+Sélectionnez au moins deux offres.
+
+</p>
+
+<button id="compare" disabled>
+
+Comparer les offres sélectionnées
+
+</button>
+
+<div id="comparison" hidden></div>
+
+</div>
+
+<div class="panel">
+
+<h3>Recommandation de Vision</h3>
+
+<p id="recommendation"></p>
+
+<h3>Informations à vérifier</h3>
+
+<p id="limitations" class="muted"></p>
+
+</div>
+
+<div class="panel">
+
+<h3>Sources Internet</h3>
+
+<div id="sources"></div>
+
+<p id="searchDate" class="muted"></p>
+
+</div>
+
+</section>
+
+</section>
+
+<p>
+
+<a href="./index.html">
+
+Retour à la marketplace
+
+</a>
+
+</p>
+
+<p>
+
+<a href="./vision-v07.html">
+
+Retour à Vision IA
+
+</a>
+
+</p>
+
+</main>
+
+<script>
+
+"use strict";
+
+const BASE =
+
+"https://mzxcerxodbkycdctakvy.supabase.co";
+
+const PUBLIC_KEY =
+
+"sb_publishable_GazcySUpNPkfE8Gv7Nre0w_QR8jz348";
+
+const ENDPOINT =
+
+BASE + "/functions/v1/vision-search-v2";
+
+const $ = id => document.getElementById(id);
+
+let token = "";
+
+let busy = false;
+
+let current = null;
+
+let selected = new Set();
+
+function el(tag,text,className){
+
+  const node = document.createElement(tag);
+
+  if(text !== undefined){
+
+    node.textContent = String(text ?? "");
+
+  }
+
+  if(className){
+
+    node.className = className;
+
+  }
+
+  return node;
+
+}
+
+function safeUrl(value){
+
+  try{
+
+    const u = new URL(value);
+
+    if(u.protocol !== "https:") return null;
+
+    if(u.username || u.password) return null;
+
+    return u.href;
+
+  }catch{
+
+    return null;
+
+  }
+
+}
+
+function link(url,title,className){
+
+  const safe = safeUrl(url);
+
+  if(!safe) return null;
+
+  const a = el("a",title,className);
+
+  a.href = safe;
+
+  a.target = "_blank";
+
+  a.rel = "noopener noreferrer";
+
+  return a;
+
+}
+
+function formatPrice(offer){
+
+  if(
+
+    typeof offer.price !== "number" ||
+
+    !Number.isFinite(offer.price) ||
+
+    offer.price < 0
+
+  ){
+
+    return offer.price_status === "quote_required"
+
+      ? "Sur soumission"
+
+      : "Prix à confirmer";
+
+  }
+
+  const currency =
+
+    typeof offer.currency === "string"
+
+      ? offer.currency.toUpperCase()
+
+      : "";
+
+  if(!/^[A-Z]{3}$/.test(currency)){
+
+    return offer.price.toFixed(2) +
+
+      " — devise à confirmer";
+
+  }
+
+  try{
+
+    return new Intl.NumberFormat("fr-CA",{
+
+      style:"currency",
+
+      currency,
+
+      currencyDisplay:"code"
+
+    }).format(offer.price);
+
+  }catch{
+
+    return offer.price.toFixed(2) +
+
+      " " + currency;
+
+  }
+
+}
+
+function statusLabel(status){
+
+  const labels = {
+
+    advertised:"Prix affiché — à confirmer",
+
+    estimated:"Estimation",
+
+    quote_required:"Soumission nécessaire",
+
+    unknown:"Prix non confirmé"
+
+  };
+
+  return labels[status] ||
+
+    "Information à confirmer";
+
+}
+
+function categoryIcon(category){
+
+  const icons = {
+
+    product:"🛍️",
+
+    travel:"✈️",
+
+    service:"🛠️",
+
+    project:"📋",
+
+    other:"🌐"
+
+  };
+
+  return icons[category] || "🌐";
+
+}
+
+function setBusy(value){
+
+  busy = value;
+
+  $("search").disabled = value;
+
+  $("check").disabled = value;
+
+  $("logout").disabled = value;
+
+}
+
+$("loginForm").onsubmit = async event => {
+
+  event.preventDefault();
+
+  $("loginButton").disabled = true;
+
+  $("loginStatus").textContent = "Connexion...";
+
+  try{
+
+    const response = await fetch(
+
+      BASE + "/auth/v1/token?grant_type=password",
+
+      {
+
+        method:"POST",
+
+        headers:{
+
+          apikey:PUBLIC_KEY,
+
+          "Content-Type":"application/json"
+
+        },
+
+        body:JSON.stringify({
+
+          email:$("email").value.trim(),
+
+          password:$("password").value
+
+        }),
+
+        cache:"no-store",
+
+        signal:AbortSignal.timeout(20000)
+
+      }
+
+    );
+
+    const data = await response.json();
+
+    if(!response.ok || !data.access_token){
+
+      throw new Error("Connexion refusée");
+
+    }
+
+    token = data.access_token;
+
+    $("loginPanel").hidden = true;
+
+    $("app").hidden = false;
+
+    $("loginStatus").textContent = "";
+
+  }catch{
+
+    $("loginStatus").textContent =
+
+      "Connexion impossible. Vérifiez vos identifiants.";
+
+  }finally{
+
+    $("password").value = "";
+
+    $("loginButton").disabled = false;
+
+  }
+
+};
+
+$("logout").onclick = () => {
+
+  if(busy) return;
+
+  token = "";
+
+  current = null;
+
+  selected.clear();
+
+  $("app").hidden = true;
+
+  $("loginPanel").hidden = false;
+
+  $("results").hidden = true;
+
+  $("comparison").hidden = true;
+
+  $("email").value = "";
+
+  $("password").value = "";
+
+  $("query").value = "";
+
+  $("maxPrice").value = "";
+
+  $("priceFilter").value = "all";
+
+  $("status").textContent = "";
+
+  for(const id of [
+
+    "offers","sources","comparison",
+
+    "resultTitle","summary","budgetDisplay",
+
+    "offerCount","recommendation",
+
+    "limitations","searchDate"
+
+  ]){
+
+    $(id).replaceChildren();
+
+  }
+
+};
+
+$("example1").onclick = () => {
+
+  $("query").value =
+
+    "Trouve un MacBook Air neuf au Canada à moins de 1500 $ CAD. Compare les vendeurs, les modèles, les prix et les conditions.";
+
+};
+
+$("example2").onclick = () => {
+
+  $("query").value =
+
+    "Organise un voyage à Bali du 10 au 24 mai 2027 depuis Montréal pour une personne, avec un budget de 3000 $ CAD. Compare les vols, les hôtels et les dépenses estimées.";
+
+};
+
+$("example3").onclick = () => {
+
+  $("query").value =
+
+    "Trouve des déménageurs de Québec à Montréal pour un appartement 3 et demi, avec un budget de 1200 $ CAD. Compare les entreprises et les tarifs disponibles.";
+
+};
+
+async function request(query){
+
+  const response = await fetch(ENDPOINT,{
+
+    method:"POST",
+
+    headers:{
+
+      apikey:PUBLIC_KEY,
+
+      Authorization:"Bearer " + token,
+
+      "Content-Type":"application/json"
+
+    },
+
+    body:JSON.stringify({query}),
+
+    cache:"no-store",
+
+    signal:AbortSignal.timeout(110000)
+
+  });
+
+  let data = {};
+
+  try{
+
+    data = await response.json();
+
+  }catch{}
+
+  return {response,data};
+
+}
+
+function errorMessage(response,data){
+
+  return "HTTP " + response.status +
+
+    " — " + (data.error || "Erreur serveur") +
+
+    (data.upstream_status
+
+      ? " — OpenAI HTTP " + data.upstream_status
+
+      : "");
+
+}
+
+$("check").onclick = async () => {
+
+  if(busy || !token) return;
+
+  setBusy(true);
+
+  $("status").textContent =
+
+    "Vérification de votre accès...";
+
+  try{
+
+    const {response,data} =
+
+      await request("x");
+
+    if(
+
+      response.status === 400 &&
+
+      data.error === "Invalid query length"
+
+    ){
+
+      $("status").textContent =
+
+        "Accès confirmé. Aucun appel OpenAI nécessaire.";
+
+    }else{
+
+      $("status").textContent =
+
+        errorMessage(response,data);
+
+    }
+
+  }catch{
+
+    $("status").textContent =
+
+      "Vérification indisponible.";
+
+  }finally{
+
+    setBusy(false);
+
+  }
+
+};
+
+$("search").onclick = async () => {
+
+  if(busy || !token) return;
+
+  const query = $("query").value.trim();
+
+  if(query.length < 10 || query.length > 1500){
+
+    $("status").textContent =
+
+      "Écrivez entre 10 et 1500 caractères.";
+
+    return;
+
+  }
+
+  if(!confirm(
+
+    "Lancer une recherche pouvant consommer des crédits OpenAI ?"
+
+  )) return;
+
+  setBusy(true);
+
+  selected.clear();
+
+  current = null;
+
+  $("results").hidden = true;
+
+  $("comparison").hidden = true;
+
+  $("status").textContent =
+
+    "Vision analyse votre demande et recherche des offres sur Internet...";
+
+  try{
+
+    const {response,data} =
+
+      await request(query);
+
+    if(!response.ok){
+
+      $("status").textContent =
+
+        errorMessage(response,data);
+
+      return;
+
+    }
+
+    if(
+
+      data.success !== true ||
+
+      !Array.isArray(data.offers)
+
+    ){
+
+      $("status").textContent =
+
+        "Réponse structurée invalide.";
+
+      return;
+
+    }
+
+    current = data;
+
+    displayResults();
+
+    $("status").textContent =
+
+      "Recherche terminée.";
+
+  }catch{
+
+    $("status").textContent =
+
+      "Recherche interrompue. Elle peut avoir été comptabilisée. Ne relancez pas immédiatement.";
+
+  }finally{
+
+    setBusy(false);
+
+  }
+
+};
+
+function isTotalCAD(offer){
+
+  if(
+
+    String(offer.currency).toUpperCase() !== "CAD" ||
+
+    typeof offer.price !== "number" ||
+
+    !Number.isFinite(offer.price) ||
+
+    offer.price < 0
+
+  ) return false;
+
+  if(
+
+    offer.price_status !== "advertised" &&
+
+    offer.price_status !== "estimated"
+
+  ) return false;
+
+  const basis =
+
+    String(offer.price_basis || "")
+
+      .toLowerCase()
+
+      .trim();
+
+  return /^(total|prix total|coût total|total price|total cost|one-time|one_time|ponctuel|achat unique)$/.test(basis);
+
+}
+
+function visibleOffers(){
+
+  if(!current) return [];
+
+  const filter = $("priceFilter").value;
+
+  const raw = $("maxPrice").value.trim();
+
+  const max = Number(raw);
+
+  return current.offers
+
+    .map((offer,index)=>({offer,index}))
+
+    .filter(({offer})=>{
+
+      if(
+
+        filter !== "all" &&
+
+        offer.price_status !== filter
+
+      ) return false;
+
+      if(raw !== ""){
+
+        if(!Number.isFinite(max) || max < 0){
+
+          return false;
+
+        }
+
+        if(!isTotalCAD(offer)) return false;
+
+        if(offer.price > max) return false;
+
+      }
+
+      return true;
+
+    });
+
+}
+
+function addRow(card,label,value){
+
+  if(!value) return;
+
+  const row = el("div",undefined,"row");
+
+  row.append(
+
+    el("strong",label + " : "),
+
+    el("span",value)
+
+  );
+
+  card.appendChild(row);
+
+}
+
+function makeOffer(offer,index){
+
+  const card = el("article",undefined,"offer");
+
+  card.appendChild(
+
+    el("div",categoryIcon(current.category),"offerIcon")
+
+  );
+
+  card.appendChild(
+
+    el("div",offer.provider,"provider")
+
+  );
+
+  card.appendChild(
+
+    el("h3",offer.title)
+
+  );
+
+  card.appendChild(
+
+    el("p",offer.description,"muted")
+
+  );
+
+  card.appendChild(
+
+    el("div",formatPrice(offer),"price")
+
+  );
+
+  card.appendChild(
+
+    el("small",offer.price_basis)
+
+  );
+
+  card.appendChild(
+
+    el("div",statusLabel(offer.price_status),"tag")
+
+  );
+
+  addRow(
+
+    card,
+
+    "Disponibilité",
+
+    offer.availability
+
+  );
+
+  addRow(
+
+    card,
+
+    "Localisation",
+
+    offer.location
+
+  );
+
+  if(Array.isArray(offer.advantages)){
+
+    for(const advantage of offer.advantages){
+
+      card.appendChild(
+
+        el("div","• " + advantage,"row")
+
+      );
+
+    }
+
+  }
+
+  addRow(
+
+    card,
+
+    "Conditions",
+
+    offer.conditions
+
+  );
+
+  const source = link(
+
+    offer.source_url,
+
+    "Consulter le fournisseur ↗",
+
+    "offerLink"
+
+  );
+
+  if(source) card.appendChild(source);
+
+  const label = el("label",undefined,"checkRow");
+
+  const check = el("input");
+
+  check.type = "checkbox";
+
+  check.checked = selected.has(index);
+
+  check.onchange = () => {
+
+    if(check.checked){
+
+      selected.add(index);
+
+    }else{
+
+      selected.delete(index);
+
+    }
+
+    $("comparison").hidden = true;
+
+    updateSelection();
+
+  };
+
+  label.append(
+
+    check,
+
+    el("span","Ajouter au comparateur")
+
+  );
+
+  card.appendChild(label);
+
+  return card;
+
+}
+
+function updateSelection(){
+
+  $("selectionCount").textContent =
+
+    selected.size + " offre(s) sélectionnée(s)";
+
+  $("compare").disabled =
+
+    selected.size < 2;
+
+}
+
+function renderOffers(){
+
+  $("offers").replaceChildren();
+
+  const visible = visibleOffers();
+
+  const allowed = new Set(
+
+    visible.map(item=>item.index)
+
+  );
+
+  for(const index of selected){
+
+    if(!allowed.has(index)){
+
+      selected.delete(index);
+
+    }
+
+  }
+
+  if(!visible.length){
+
+    $("offers").appendChild(
+
+      el(
+
+        "p",
+
+        "Aucune offre ne correspond aux filtres actuels.",
+
+        "muted"
+
+      )
+
+    );
+
+  }
+
+  for(const {offer,index} of visible){
+
+    $("offers").appendChild(
+
+      makeOffer(offer,index)
+
+    );
+
+  }
+
+  $("offerCount").textContent =
+
+    visible.length + " offre(s) affichée(s) sur " +
+
+    current.offers.length;
+
+  $("comparison").hidden = true;
+
+  updateSelection();
+
+}
+
+function displayResults(){
+
+  $("resultTitle").textContent =
+
+    current.title || "Votre recherche";
+
+  $("summary").textContent =
+
+    current.summary || "";
+
+  $("budgetDisplay").textContent =
+
+    typeof current.budget === "number"
+
+      ? "Budget interprété : " +
+
+        current.budget.toLocaleString("fr-CA") +
+
+        " — devise à confirmer selon votre demande"
+
+      : "Aucun budget précisé";
+
+  $("recommendation").textContent =
+
+    current.recommendation || "";
+
+  $("limitations").textContent =
+
+    current.limitations ||
+
+    "Vérifiez les informations auprès des fournisseurs.";
+
+  $("maxPrice").value = "";
+
+  $("priceFilter").value = "all";
+
+  $("sources").replaceChildren();
+
+  const sources = Array.isArray(current.sources)
+
+    ? current.sources
+
+    : [];
+
+  const seen = new Set();
+
+  for(const source of sources){
+
+    const url = safeUrl(source.url);
+
+    if(!url || seen.has(url)) continue;
+
+    seen.add(url);
+
+    const a = link(
+
+      url,
+
+      source.title || url
+
+    );
+
+    if(a){
+
+      const p = el("p");
+
+      p.appendChild(a);
+
+      $("sources").appendChild(p);
+
+    }
+
+  }
+
+  $("searchDate").textContent =
+
+    "Recherche effectuée : " +
+
+    String(current.searched_at || "");
+
+  renderOffers();
+
+  $("results").hidden = false;
+
+}
+
+$("priceFilter").onchange = () => {
+
+  if(current) renderOffers();
+
+};
+
+$("maxPrice").oninput = () => {
+
+  if(current) renderOffers();
+
+};
+
+$("resetFilter").onclick = () => {
+
+  $("priceFilter").value = "all";
+
+  $("maxPrice").value = "";
+
+  if(current) renderOffers();
+
+};
+
+$("compare").onclick = () => {
+
+  if(!current || selected.size < 2) return;
+
+  const offers = Array.from(selected)
+
+    .map(index=>current.offers[index])
+
+    .filter(Boolean);
+
+  $("comparison").replaceChildren();
+
+  $("comparison").appendChild(
+
+    el(
+
+      "p",
+
+      "Comparez uniquement les prix de même devise, unité et périmètre. Les estimations ne sont pas des tarifs garantis.",
+
+      "notice"
+
+    )
+
+  );
+
+  const wrap = el("div",undefined,"tableWrap");
+
+  const table = el("table");
+
+  const header = el("tr");
+
+  for(const title of [
+
+    "Fournisseur",
+
+    "Offre",
+
+    "Prix",
+
+    "Type de prix",
+
+    "Disponibilité",
+
+    "Conditions"
+
+  ]){
+
+    header.appendChild(
+
+      el("th",title)
+
+    );
+
+  }
+
+  const thead = el("thead");
+
+  thead.appendChild(header);
+
+  table.appendChild(thead);
+
+  const tbody = el("tbody");
+
+  for(const offer of offers){
+
+    const tr = el("tr");
+
+    const provider = el("td");
+
+    const a = link(
+
+      offer.source_url,
+
+      offer.provider
+
+    );
+
+    if(a){
+
+      provider.appendChild(a);
+
+    }else{
+
+      provider.textContent =
+
+        offer.provider || "";
+
+    }
+
+    tr.appendChild(provider);
+
+    for(const value of [
+
+      offer.title,
+
+      formatPrice(offer),
+
+      statusLabel(offer.price_status) +
+
+        " — " + (offer.price_basis || ""),
+
+      offer.availability,
+
+      offer.conditions
+
+    ]){
+
+      tr.appendChild(
+
+        el("td",value)
+
+      );
+
+    }
+
+    tbody.appendChild(tr);
+
+  }
+
+  table.appendChild(tbody);
+
+  wrap.appendChild(table);
+
+  $("comparison").appendChild(wrap);
+
+  $("comparison").hidden = false;
+
+};
+
+</script>
+
+</body>
+
+</html>
